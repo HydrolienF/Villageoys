@@ -1,12 +1,5 @@
 package fr.formiko.villageoys.commands;
 
-import fr.formiko.villageoys.Village;
-import fr.formiko.villageoys.VillageoysPlugin;
-import fr.formiko.villageoys.util.Util;
-import javax.annotation.Nullable;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandCompletion;
@@ -15,7 +8,14 @@ import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Description;
 import co.aikar.commands.annotation.Subcommand;
 import co.aikar.commands.annotation.Syntax;
+import fr.formiko.villageoys.Village;
+import fr.formiko.villageoys.VillageoysPlugin;
+import fr.formiko.villageoys.util.Util;
+import javax.annotation.Nullable;
 import net.kyori.adventure.text.Component;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 @CommandAlias("villageoys|voy")
 @CommandPermission(VillageoysPlugin.ADMIN_PERMISSION)
@@ -23,7 +23,7 @@ public class VillageoysCommand extends BaseCommand {
     @Default
     @Description("Lists the version of the plugin")
     @Subcommand("version")
-    public static void onTownyWaypoints(CommandSender commandSender) {
+    public static void onVersion(CommandSender commandSender) {
         commandSender.sendMessage(Component.text(VillageoysPlugin.getInstance().toString()));
     }
 

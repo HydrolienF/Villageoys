@@ -1,5 +1,6 @@
 package fr.formiko.villageoys;
 
+import co.aikar.commands.PaperCommandManager;
 import fr.formiko.villageoys.commands.VillageoysCommand;
 import java.io.File;
 import java.io.FileInputStream;
@@ -19,7 +20,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.io.BukkitObjectInputStream;
 import org.bukkit.util.io.BukkitObjectOutputStream;
 import org.jetbrains.annotations.NotNull;
-import co.aikar.commands.PaperCommandManager;
 
 public class VillageoysPlugin extends JavaPlugin {
 
