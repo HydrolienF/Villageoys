@@ -1,4 +1,16 @@
-// package fr.formiko.villageoys.util;
+package fr.formiko.villageoys.util;
+
+import fr.formiko.villageoys.VillageoysPlugin;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.block.BlockState;
+import org.bukkit.structure.Structure;
+import org.bukkit.structure.StructureManager;
 
 // import java.io.File;
 // import java.io.FileInputStream;
@@ -26,18 +38,83 @@
 // import net.minecraft.world.level.block.state.BlockState;
 // import net.minecraft.world.phys.Vec3;
 
-// /**
-// * This class is an adaptation of Dawn of Time Village one.
-// * It is used to iterate over structures.
-// */
+/**
+ * This class is an adaptation of Dawn of Time Village one.
+ * It is used to iterate over structures.
+ */
 
-// public class BuildingPlan {
+public class BuildingPlan {
+    private final NamespacedKey key;
+    private final List<BlockState> blocks;
+
+    public BuildingPlan(NamespacedKey key) {
+        this.key = key;
+        blocks = new ArrayList<>();
+        StructureManager structureManager = Bukkit.getStructureManager();
+
+        // loadStructure(...) instead of getStructure(...) because is might not be loaded into the server RAM memory
+        Structure structure = structureManager.loadStructure(key);
+        // VillageoysPlugin.getInstance().getLogger().info("All structures: " + structureManager.getStructures());
+
+        VillageoysPlugin.getInstance().getLogger().info("Structure loaded: " + key);
+        VillageoysPlugin.getInstance().getLogger().info("structure: " + structure);
+        // VillageoysPlugin.getInstance().getLogger().info("structure.getSize(): " + structure.getSize());
+        // VillageoysPlugin.getInstance().getLogger().info("structure.getEntityCount(): " + structure.getEntityCount());
+        // VillageoysPlugin.getInstance().getLogger().info("structure.getPaletteCount(): " + structure.getPaletteCount());
+        // VillageoysPlugin.getInstance().getLogger().info("structure.getPalettes(): " + structure.getPalettes());
+
+        structure.getPalettes().getFirst().getBlocks().stream().filter(b -> b.getBlockData().getMaterial() != Material.STRUCTURE_BLOCK)
+                .forEach(blocks::add);
+
+
+        Comparator<BlockState> comparator = Comparator.<BlockState>comparingInt(pY -> pY.getY()).thenComparingInt(pX -> pX.getX())
+                .thenComparingInt(pZ -> pZ.getZ());
+        blocks.sort(comparator);
+        // VillageoysPlugin.getInstance().getLogger()
+        // .info("structure blocks: " + blocks.stream().map(blockState -> blockState.getBlockData().getMaterial()).toList());
+
+        // VillageoysPlugin.getInstance().getLogger()
+        // .info("structure 1st block: " + structure.getPalettes().getFirst().getBlocks().getFirst().getBlockData().getAsString());
+        // VillageoysPlugin.getInstance().getLogger()
+        // .info("structure 1st block: " + structure.getPalettes().getFirst().getBlocks().getFirst().getX() + " "
+        // + structure.getPalettes().getFirst().getBlocks().getFirst().getY() + " "
+        // + structure.getPalettes().getFirst().getBlocks().getFirst().getZ());
+    }
+
+    public List<BlockState> getBlocks() { return blocks; }
+
+    public void instantBuild(Location location) {
+        Bukkit.getRegionScheduler().run(VillageoysPlugin.getInstance(), location, task -> {
+            VillageoysPlugin.getInstance().getLogger().info("instantBuild: " + key);
+            while (hasNext()) {
+                placeNext(location);
+            }
+        });
+    }
+
+    private boolean hasNext() { return !blocks.isEmpty(); }
+
+    private void placeNext(Location location) {
+        BlockState block = blocks.getFirst();
+        location.getBlock().getRelative(block.getX(), block.getY(), block.getZ()).setBlockData(block.getBlockData());
+        blocks.removeFirst();
+    }
+
+    public void slowBuild(Location location) {
+        Bukkit.getRegionScheduler().runAtFixedRate(VillageoysPlugin.getInstance(), location, task -> {
+            VillageoysPlugin.getInstance().getLogger().info("slowBuild: " + key);
+            if (hasNext()) {
+                placeNext(location);
+            } else {
+                task.cancel();
+            }
+        }, 1, 1);
+    }
+}
 // private static final Logger LOGGER = LogUtils.getLogger();
 // private final List<BlockInfo> blocks = Lists.newArrayList();
 // private final List<EntityInfo> entities = Lists.newArrayList();
 // private Vec3i dimensions = Vec3i.ZERO;
-
-// private BuildingPlan() {}
 
 // public static BuildingPlan createFromResourceFile(File resource) {
 // try (InputStream inputStream = new FileInputStream(resource)) {

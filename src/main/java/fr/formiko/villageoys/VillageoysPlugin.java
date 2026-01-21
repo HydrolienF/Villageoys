@@ -57,6 +57,7 @@ public class VillageoysPlugin extends JavaPlugin {
     public static VillageoysPlugin getInstance() { return instance; }
 
 
+    // TODO: Do a json version saved in the Minecraft chunk instead
     public boolean saveVillages() {
         File f = new File(DATA_PATH).getParentFile();
         if (!f.exists() && !f.mkdirs()) {
@@ -71,6 +72,7 @@ public class VillageoysPlugin extends JavaPlugin {
             return false;
         }
     }
+    // TODO: Do a json version saved in the Minecraft chunk instead
     @SuppressWarnings("unchecked")
     public boolean loadVillages() {
         try (BukkitObjectInputStream in = new BukkitObjectInputStream(new GZIPInputStream(new FileInputStream(DATA_PATH)))) {
