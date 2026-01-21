@@ -3,33 +3,30 @@ package fr.formiko.villageoys;
 import java.io.Serializable;
 import javax.annotation.Nullable;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_20_R3.CraftWorld;
+import org.bukkit.entity.Villager;
 import org.jetbrains.annotations.NotNull;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.npc.VillagerType;
 
-public class Villageoy extends Villager implements Serializable {
+public class Villageoy implements Serializable {
 
     // public Villageoy(EntityType<? extends Villager> entityType, Level world) { super(entityType, world); }
 
     // public Villageoy(Level world) { this(EntityType.VILLAGER, world); }
 
-    public Villageoy(@NotNull Location location, @Nullable VillagerType type) {
-        super(EntityType.VILLAGER, ((CraftWorld) location.getWorld()).getHandle(), type == null ? VillagerType.PLAINS : type);
-        setPosRaw(location.getX(), location.getY(), location.getZ(), false);
+    public Villageoy(@NotNull Location location, @Nullable Villager.Type type) {
+        // super(EntityType.VILLAGER, ((CraftWorld) location.getWorld()).getHandle(), type == null ? Villager.Type.PLAINS : type);
+        // setPosRaw(location.getX(), location.getY(), location.getZ(), false);
 
         // // give a sword in main hand
         // this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
 
-        ((CraftWorld) location.getWorld()).getHandle().addFreshEntity(this, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.COMMAND);
+        // ((CraftWorld) location.getWorld()).getHandle().addFreshEntity(this,
+        // org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.COMMAND);
     }
 
     public void workerSwingArm() {
-        if (!this.swinging) {
-            this.swing(InteractionHand.MAIN_HAND);
-        }
+        // if (!this.swinging) {
+        // this.swing(InteractionHand.MAIN_HAND);
+        // }
     }
 
     // @Override

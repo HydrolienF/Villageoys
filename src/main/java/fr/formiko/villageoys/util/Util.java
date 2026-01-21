@@ -5,35 +5,31 @@ import java.util.HashMap;
 import java.util.Map;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_20_R3.CraftWorld;
-import net.minecraft.core.Holder;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Rotation;
+import org.bukkit.Rotation;
 
 public class Util {
     private Util() {}
 
-    public static Holder<Biome> getBiome(Location location) {
-        ServerLevel level = ((CraftWorld) location.getWorld()).getHandle();
-        return level.getBiome(level.getSharedSpawnPos());
+    public static org.bukkit.block.Biome getBiome(Location location) {
+        return location.getBlock().getBiome();
     }
 
     public static Rotation getRotationFromString(String rot) {
         return switch (rot) {
             case "NORTH" -> Rotation.NONE;
-            case "EAST" -> Rotation.CLOCKWISE_90;
-            case "SOUTH" -> Rotation.CLOCKWISE_180;
-            case "WEST" -> Rotation.COUNTERCLOCKWISE_90;
+            case "EAST" -> Rotation.CLOCKWISE;
+            case "SOUTH" -> Rotation.FLIPPED;
+            case "WEST" -> Rotation.COUNTER_CLOCKWISE;
             default -> Rotation.NONE;
         };
     }
     public static String getStringFromRotation(Rotation rot) {
         return switch (rot) {
             case NONE -> "NORTH";
-            case CLOCKWISE_90 -> "EAST";
-            case CLOCKWISE_180 -> "SOUTH";
-            case COUNTERCLOCKWISE_90 -> "WEST";
+            case CLOCKWISE -> "EAST";
+            case FLIPPED -> "SOUTH";
+            case COUNTER_CLOCKWISE -> "WEST";
+            default -> "NORTH";
         };
     }
     public static BuildingType getBuildingTypeFromString(String bt) {

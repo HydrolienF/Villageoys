@@ -1,7 +1,5 @@
 package fr.formiko.villageoys;
 
-import fr.formiko.villageoys.util.BuildingPlan;
-import fr.formiko.villageoys.util.Resources;
 import fr.formiko.villageoys.util.Util;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -13,9 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Rotation;
+import org.bukkit.Rotation;
 
 public class Building extends Localizable {
     private final UUID villageUuid;
@@ -56,25 +52,25 @@ public class Building extends Localizable {
         }
     }
     public void instantBuild() {
-        BuildingPlan plan = getPlan();
-        Bukkit.getLogger().info("Building plan size: " + plan.getBlocksQuantity());
-        int size = plan.getBlocksQuantity();
-        Level level = getServerLevel();
-        for (int i = 0; i < size; i++) {
-            BlockPos blockPos = new BlockPos(getChunkX() * 16 + plan.getBlockPos(i).getX(), getY() + plan.getBlockPos(i).getY(),
-                    getChunkZ() * 16 + plan.getBlockPos(i).getZ());
-            level.setBlockAndUpdate(blockPos, plan.getBlockState(i));
-        }
-        Bukkit.getLogger().info("Building plan done");
+        // BuildingPlan plan = getPlan();
+        // Bukkit.getLogger().info("Building plan size: " + plan.getBlocksQuantity());
+        // int size = plan.getBlocksQuantity();
+        // Level level = getServerLevel();
+        // for (int i = 0; i < size; i++) {
+        // BlockPos blockPos = new BlockPos(getChunkX() * 16 + plan.getBlockPos(i).getX(), getY() + plan.getBlockPos(i).getY(),
+        // getChunkZ() * 16 + plan.getBlockPos(i).getZ());
+        // level.setBlockAndUpdate(blockPos, plan.getBlockState(i));
+        // }
+        // Bukkit.getLogger().info("Building plan done");
     }
 
-    public BuildingPlan getPlan() {
-        // return BuildingPlan.createFromResource(Resources.resource(type, getVillage().getType()),
-        // getServerLevel().getServer().getResourceManager());
-        // new File(VillageoysPlugin.STRUCTURE_PATH + "plains/house_1.nbt")
-        // TODO fix getVillage() returning null
-        return BuildingPlan.createFromResourceFile(Resources.getStructureFile(type, getVillage() != null ? getVillage().getType() : null));
-    }
+    // public BuildingPlan getPlan() {
+    // // return BuildingPlan.createFromResource(Resources.resource(type, getVillage().getType()),
+    // // getServerLevel().getServer().getResourceManager());
+    // // new File(VillageoysPlugin.STRUCTURE_PATH + "plains/house_1.nbt")
+    // // TODO fix getVillage() returning null
+    // return BuildingPlan.createFromResourceFile(Resources.getStructureFile(type, getVillage() != null ? getVillage().getType() : null));
+    // }
 
     public Map<Material, Integer> getChestContent() {
         // TODO to fix. It don't find real content of container

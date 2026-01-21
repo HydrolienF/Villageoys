@@ -1,14 +1,16 @@
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-
 // settings can be edited in gradle.properties.
 
 plugins {
     id("java")
-    id("com.github.johnrengelman.shadow") version "8.1.1"
-    id("io.papermc.paperweight.userdev") version "1.5.11"
+    id("io.github.goooler.shadow") version "8.1.8"
+    // id("io.papermc.paperweight.userdev") version "1.5.11"
     `maven-publish` // Add ./gradlew publishToMavenLocal
-    
+    id("xyz.jpenilla.run-paper") version "2.3.1"
 }
+
+// cf gradle.properties
+val mainMinecraftVersion: String by project
+val supportedMinecraftVersions: String by project
 
 repositories {
     mavenCentral()
@@ -18,13 +20,14 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT")
-    implementation("org.bstats:bstats-bukkit:3.0.2")
+    // compileOnly("io.papermc.paper:paper-api:$mainMinecraftVersion-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    implementation("org.bstats:bstats-bukkit:3.1.0")
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
-    paperweight.foliaDevBundle("1.20.4-R0.1-SNAPSHOT")
-    compileOnly("com.github.TownyAdvanced:Towny:0.99.6.0")
+    // paperweight.foliaDevBundle("${project.ext.mainMinecraftVersion}-R0.1-SNAPSHOT")
+    // compileOnly("com.github.TownyAdvanced:Towny:0.99.6.0")
     // compileOnly("io.github.townyadvanced.commentedconfiguration:CommentedConfiguration:1.0.0")
-    compileOnly("com.github.MilkBowl:VaultAPI:1.7")
+    // compileOnly("com.github.MilkBowl:VaultAPI:1.7")
     // compileOnly("com.github.HydrolienF:FlagsH:3.0.3") //TODO later
 }
 
@@ -35,7 +38,8 @@ dependencies {
 
 tasks {
     assemble {
-        dependsOn(reobfJar)
+        // dependsOn(reobfJar)
+        dependsOn(shadowJar)
     }
     shadowJar {
         relocate("org.bstats","${project.group}.bstats")
@@ -43,14 +47,9 @@ tasks {
         // archiveFileName.set("${project.name}-${project.version}.jar")
     }
     compileJava {
-        options.encoding = Charsets.UTF_8.name() // We want UTF-8 for everything
-        options.release.set(17) // See https://openjdk.java.net/jeps/247 for more information.
-    }
-    javadoc {
-        options.encoding = Charsets.UTF_8.name() // We want UTF-8 for everything
+        options.release.set(21) // See https://openjdk.java.net/jeps/247 for more information.
     }
     processResources {
-        filteringCharset = Charsets.UTF_8.name() // We want UTF-8 for everything
         val props = mapOf(
             "name" to project.name,
             "version" to project.version,
@@ -62,6 +61,16 @@ tasks {
         filesMatching("plugin.yml") {
             expand(props)
         }
+    }
+
+    runServer {
+        // downloadPlugins {
+        //     github("TownyAdvanced", "Towny", "$townyVersion", "towny-$townyVersion.jar") // we can't use the latest release because it's inside a zip.
+        // }
+        // Configure the Minecraft version for our task.
+        // This is the only required configuration besides applying the plugin.
+        // Your plugin's jar (or shadowJar if present) will be used automatically.
+        minecraftVersion(mainMinecraftVersion)
     }
 }
 

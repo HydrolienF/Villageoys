@@ -8,22 +8,24 @@ import java.util.Map;
 import javax.annotation.Nullable;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Rotation;
+import org.bukkit.entity.Villager;
 import org.jetbrains.annotations.NotNull;
-import net.minecraft.world.entity.npc.VillagerType;
-import net.minecraft.world.level.block.Rotation;
 
 public class Village extends Localizable {
     private List<Villageoy> villageoys; // TODO make saviable by using id
     private List<Building> buildings;
     private String name;
-    private String type;
-    private transient VillagerType villagerType;
+    // private String type;
+    private transient Villager.Type villagerType;
 
 
     public Village(@Nullable String name, @NotNull Location spawnLocation) {
         super(spawnLocation);
         this.name = name;
-        type = VillagerType.byBiome(getBiome()).toString();
+        // TODO init villager type
+        // type = VillagerType.byBiome(getBiome()).toString();
+        villagerType = Villager.Type.PLAINS;
         villageoys = new ArrayList<>();
         buildings = new ArrayList<>();
     }
@@ -35,22 +37,17 @@ public class Village extends Localizable {
     public void setName(String name) { this.name = name; }
     public List<Building> getBuildings() { return buildings; }
     public List<Villageoy> getVillageoys() { return villageoys; }
-    public VillagerType getType() {
-        if (villagerType == null) {
-            villagerType = getVillagerTypeFromString(type);
-        }
-        return villagerType;
-    }
-    private VillagerType getVillagerTypeFromString(String type) {
+    public Villager.Type getType() { return villagerType; }
+    private Villager.Type getVillagerTypeFromString(String type) {
         return switch (type) {
-            case "DESERT" -> VillagerType.DESERT;
-            case "JUNGLE" -> VillagerType.JUNGLE;
-            case "PLAINS" -> VillagerType.PLAINS;
-            case "SAVANNA" -> VillagerType.SAVANNA;
-            case "SNOW" -> VillagerType.SNOW;
-            case "SWAMP" -> VillagerType.SWAMP;
-            case "TAIGA" -> VillagerType.TAIGA;
-            default -> VillagerType.PLAINS;
+            case "DESERT" -> Villager.Type.DESERT;
+            case "JUNGLE" -> Villager.Type.JUNGLE;
+            case "PLAINS" -> Villager.Type.PLAINS;
+            case "SAVANNA" -> Villager.Type.SAVANNA;
+            case "SNOW" -> Villager.Type.SNOW;
+            case "SWAMP" -> Villager.Type.SWAMP;
+            case "TAIGA" -> Villager.Type.TAIGA;
+            default -> Villager.Type.PLAINS;
         };
     }
 
@@ -68,8 +65,8 @@ public class Village extends Localizable {
 
     @Override
     public String toString() {
-        return "Village{" + name + ", type=" + type + ", " + super.toString() + ", villageoys=" + villageoys + ", buildings="
-                + listBuilding() + " \nstorage: " + getChestContent() + '}';
+        return "Village{" + name + ", villagerType=" + villagerType + ", " + super.toString() + ", villageoys=" + villageoys
+                + ", buildings=" + listBuilding() + " \nstorage: " + getChestContent() + '}';
     }
 
     public Map<BuildingType, Integer> listBuilding() {

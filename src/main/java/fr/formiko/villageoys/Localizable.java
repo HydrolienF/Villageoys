@@ -1,16 +1,11 @@
 package fr.formiko.villageoys;
 
-import fr.formiko.villageoys.util.Util;
 import java.io.Serializable;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_20_R3.CraftWorld;
-import net.minecraft.core.Holder;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.biome.Biome;
 
 public abstract class Localizable implements Serializable {
     private final UUID uuid;
@@ -34,10 +29,10 @@ public abstract class Localizable implements Serializable {
     public int getY() { return y; }
     public UUID getWorldUuid() { return worldUuid; }
     public World getWorld() { return Bukkit.getWorld(worldUuid); }
-    public ServerLevel getServerLevel() { return ((CraftWorld) getWorld()).getHandle(); }
+    // public ServerLevel getServerLevel() { return ((CraftWorld) getWorld()).getHandle(); }
     public Location getLocation() { return new Location(getWorld(), chunkX * 16, y, chunkZ * 16); }
     public Chunk getChunk() { return getWorld().getChunkAt(chunkX, chunkZ); }
-    public Holder<Biome> getBiome() { return Util.getBiome(getLocation()); }
+    // public Holder<Biome> getBiome() { return Util.getBiome(getLocation()); }
 
     public boolean isNextTo(int chunkX, int chunkY, int distance) {
         return Math.abs(chunkX - getChunkX()) <= distance && Math.abs(chunkY - getChunkZ()) <= distance;

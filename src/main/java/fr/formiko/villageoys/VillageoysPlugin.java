@@ -20,7 +20,6 @@ import org.bukkit.util.io.BukkitObjectInputStream;
 import org.bukkit.util.io.BukkitObjectOutputStream;
 import org.jetbrains.annotations.NotNull;
 import co.aikar.commands.PaperCommandManager;
-import net.minecraft.world.level.block.Rotation;
 
 public class VillageoysPlugin extends JavaPlugin {
 
@@ -86,7 +85,7 @@ public class VillageoysPlugin extends JavaPlugin {
     public void addVillage(@Nullable String name, @NotNull Location spawnLocation) {
         Village village = new Village(name, spawnLocation);
         villages.add(village);
-        village.newBuilding(BuildingType.TOWNHALL, village.getChunkX(), village.getChunkZ(), Rotation.NONE, true);
+        village.newBuilding(BuildingType.TOWNHALL, village.getChunkX(), village.getChunkZ(), org.bukkit.Rotation.NONE, true);
     }
     public boolean removeVillage(@NotNull String nameOrUuid) {
         for (Village village : villages) {
